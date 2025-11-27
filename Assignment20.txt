@@ -1,0 +1,43 @@
+ 1,Write a query to display 3rd max salary of an employee?
+     SELECT MAX(sal) AS third_max_salary
+    FROM emp1 WHERE sal < (SELECT MAX(sal) FROM emp1
+    WHERE sal < (SELECT MAX(sal) FROM emp1));
+2,write a query to display 5th minimum salary of an employee?
+    SELECT MIN(sal) AS fifth_min_salary FROM emp1
+    WHERE sal > (SELECT MIN(sal) FROM emp1
+    WHERE sal > (SELECT MIN(sal) FROM emp1
+   WHERE sal > (SELECT MIN(sal) FROM emp1
+   WHERE sal > (SELECT MIN(sal) FROM emp1))));
+3,write a query to display details of employees who is earning  3rd minimum salary?
+SELECT empID FROM emp1
+WHERE sal = (SELECT MIN(sal) FROM emp1
+WHERE sal > (SELECT MIN(sal) FROM emp1
+WHERE sal > (SELECT MIN(sal) FROM emp1)));
+4,write a query to display details of employees who is earning  2nd maximum salary?
+SELECT * FROM emp1
+WHERE sal = (SELECT MAX(sal) FROM emp1
+WHERE sal < (SELECT MAX(sal) FROM emp1));
+5,write a query to display details of employess who was hired in 6th in the company?
+   SELECT * FROM emp1 WHERE empID = (
+    SELECT empID FROM emp1 ORDER BY hiredate
+    LIMIT 1 OFFSET 5
+);
+6, write a query to display names of employees who was hired before the last employee?
+    SELECT ename FROM emp1 WHERE hiredate < (
+    SELECT MAX(hiredate) FROM emp1
+);
+7, write a query to display location of employee who was hired first?
+   SELECT d.loc FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.hiredate = (SELECT MIN(hiredate) 
+    FROM emp1
+);
+8, create 2 new tables and establish connection between them also insert values along with null values and perform left join and right join?
+ SELECT e.empID, e.ename, e.job, e.sal, e.deptno, d.dname, d.loc
+FROM emp1 e
+LEFT JOIN dept d ON e.deptno = d.deptno;
+
+SELECT e.empID, e.ename, e.job, e.sal, e.deptno, d.dname, d.loc
+FROM emp1 e
+RIGHT JOIN dept d ON e.deptno = d.deptno;
+
